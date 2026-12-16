@@ -1,0 +1,24 @@
+[project]
+name = "capstone-1-mlzoomcamp2026-uk-energy"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Martin", email = "martin.jimenez.388@mi.unc.edu.ar" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas==2.2.3",
+    "scikit-learn>=1.10.0",
+    "seaborn>=0.13.2",
+]
+
+[project.scripts]
+capstone-1-mlzoomcamp2026-uk-energy = "capstone_1_mlzoomcamp2026_uk_energy:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
