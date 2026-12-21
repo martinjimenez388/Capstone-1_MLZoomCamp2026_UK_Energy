@@ -3,8 +3,6 @@ __pycache__/
 *.py[codz]
 *$py.class
 
-__init__.py
-
 # Environment
 .venv
 
