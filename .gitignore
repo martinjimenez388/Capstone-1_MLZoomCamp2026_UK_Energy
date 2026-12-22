@@ -12,6 +12,9 @@ conda-meta/
 # Data files
 *.csv
 
+#Cache files
+*.cache*
+
 # Jupyter Notebook
 .ipynb_checkpoints
 
