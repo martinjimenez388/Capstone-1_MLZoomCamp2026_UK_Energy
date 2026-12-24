@@ -1,11 +1,50 @@
 # Capstone-1_MLZoomCamp2026_UK_Energy
-Repository created for the capstone project 1 of the Machine Learning ZoomCamp 2026.
+Repository created for the capstone project 1 of the Machine Learning ZoomCamp 2026. The objective is to select a dataset, identify a problem, and apply a machine learning approach to solve it. Additionally, technical aspects of a Python project are put into practice, such as documentation, reproducibility, environment management, and web deployment. For this stage of the course, we have already made a first project where the objective was not to select a complex problem but rather to present a machine learning solution to a simple problem in a well-structured manner. Here, we try to keep the project structure, and apply more advanced machine learning concepts to a different problem.
 
 ## Problem description
-Accurately estimating ongoing electricity consumption is crucial for maintaining the proper functioning of large-scale power supply systems. System overloads, energy consumption peaks and signal instabilities can result in significant losses for stores and other businesses due to energy cut-offs, as well as affecting equipment integrity in some households. Therefore, the ability to predict these events enables energy providers to prepare for and address these issues, ensuring the supply system continues to function properly or allowing them to fix any problems as soon as possible.
+Accurately estimating ongoing electricity consumption is crucial for the proper functioning of large-scale power supply systems. System overloads, energy consumption peaks and signal instabilities can result in significant losses for stores and other businesses due to energy cut-offs. They can also affect equipment integrity in some households. Therefore, predicting these events enables energy providers to prepare for and address issues, ensuring the supply system continues to function properly and allowing them to fix any problems as soon as possible. Here, we use data of the British energy grid and weather for the last 10 years, and the goal is to predict the energy demand a day ahead, using today's data. We consider the energy consumption of the overall UK, and we take average values for weather data over the 20 biggest cities in the UK, weigthing with each city's population, since energy consumption is tied to population.
+
+## Prerequisites
+- Python >= 3.13.
+- uv library: `pip install uv`
+
+## Environment setup
+In a terminal, after cloning the repository, go to the project's main directory and run
+```
+uv sync
+```
 
 ## Getting the data
-For this project, we use data available in the official National Energy System Operator webpage. They can be found here: [NESO_ENERGY](https://www.neso.energy/data-portal/historic-demand-data?custom_action=/data-portal/historic-demand-data&order=metadata_modified&sort=desc&page=0) and weather data in [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api?hourly=temperature_2m,relative_humidity_2m&bounding_box=52.27,13.16,52.77,13.66&start_date=2016-01-01&end_date=2026-11-25#hourly_weather_variables). However, data used for this project is directly prodived in the **demanddata_uk.zip** compressed file, in the /data subdirectory. Just extract its files into the same folder for the notebooks and scripts to properly load the data.
+For this project, we use data available in the official National Energy System Operator webpage. They can be found here: [NESO_ENERGY](https://www.neso.energy/data-portal/historic-demand-data?custom_action=/data-portal/historic-demand-data&order=metadata_modified&sort=desc&page=0) . Weather data was extracted from [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api?hourly=temperature_2m,relative_humidity_2m&bounding_box=52.27,13.16,52.77,13.66&start_date=2016-01-01&end_date=2026-11-25#hourly_weather_variables). Energy system data used for this project is directly prodived in the **demanddata_uk.zip** compressed file, in the /data subdirectory. Just extract its files into the same folder for the notebooks and scripts to properly load the data. To get weather data, run
+```
+cd utils
+uv run load_weather_data.py
+```
 
 ## Using the notebook
+To use the jupyter notebook inside the project (in `src/capstone_1_mlzoomcamp2026_uk_energy`), you can either run
+```
 uv run --with jupyter jupyter lab
+```
+to open this into your web browser, or choose the environment's kernel from the kernel's list if you open the notebook in VS Code.
+
+## Dataset description
+After loading and merging the energy grid and weather datasets, you will find these variables:
+| Variable | Description |
+| :--- | :--- |
+| `SETTLEMENT_DATE` | Calendar date of the electricity demand measurement. |
+| `SETTLEMENT_PERIOD` | Half-hourly interval index of the day (`1`–`48`, or `46`/`50` on DST transition days). |
+| `ND` | **National Demand:** Total demand met by transmission-connected generation (net of embedded renewables and exports). |
+| `TSD` | **Transmission System Demand:** Total demand including transmission losses, interconnector exports, and pumped storage pumping. |
+| `ENGLAND_WALES_DEMAND` | Portion of National Demand occurring specifically in England and Wales (excluding Scotland). |
+| `EMBEDDED_WIND_GENERATION` | Estimated electricity generated by distribution-connected (non-metered) wind farms. |
+| `EMBEDDED_WIND_CAPACITY` | Installed capacity of distribution-connected wind generation. |
+| `EMBEDDED_SOLAR_GENERATION` | Estimated electricity generated by distribution-connected solar PV. |
+| `EMBEDDED_SOLAR_CAPACITY` | Installed capacity of distribution-connected solar PV generation. |
+| `NON_BM_STOR` | Short-Term Operating Reserve (STOR) generation from non-Balancing Mechanism units. |
+| `PUMP_STORAGE_PUMPING` | Electricity consumed by pumped-storage hydro facilities while pumping water uphill. |
+| `SCOTTISH_TRANSFER` | Power transfer across the transmission boundary between Scotland and England (north-to-south). |
+| `TEMPERATURE` | Population-weighted temperature across the 20 largest GB cities (°C). |
+| `HUMIDITY` | Population-weighted relative humidity across the 20 largest GB cities (%). |
+
+Power magnitudes in the dataset are given in units of MW. Variables ended with "_FLOW" stand for the net power flow between Great Britain and other countries.

@@ -61,6 +61,10 @@ def load_data():
     
     df["DAY_AHEAD"] = df['GD'].shift(-48)
     df = df.iloc[:-48].copy()
+
+    #df["RES_LAG_DAY"] = df["GD"].shift(48)
+    #df["RES_LAG_WEEK"] = df["GD"].shift(336)
+    #df = df.iloc[336:].copy()
     
     df['FLOW_INTERCONNECTORS'] = np.zeros_like(df['GD'])
     
