@@ -58,13 +58,11 @@ def load_data():
     
     df['GD'] = df['ND'] + df['EMBEDDED_WIND_GENERATION'] + df['EMBEDDED_SOLAR_GENERATION']
     del df['ND']
+
     
     df["DAY_AHEAD"] = df['GD'].shift(-48)
     df = df.iloc[:-48].copy()
 
-    #df["RES_LAG_DAY"] = df["GD"].shift(48)
-    #df["RES_LAG_WEEK"] = df["GD"].shift(336)
-    #df = df.iloc[336:].copy()
     
     df['FLOW_INTERCONNECTORS'] = np.zeros_like(df['GD'])
     
@@ -98,6 +96,14 @@ def load_data():
            'DAY_AHEAD']]
     
     del df['ENGLAND_WALES_DEMAND']
+
+    # I try with removing these variables
+    df = df[df.columns.drop(['EMBEDDED_WIND_GENERATION', 'EMBEDDED_SOLAR_GENERATION', 'EMBEDDED_WIND_CAPACITY', 'EMBEDDED_SOLAR_CAPACITY', 'SCOTTISH_TRANSFER', 'FLOW_INTERCONNECTORS', 'NON_BM_STOR'])]
+
+    # and defining these two
+    df["RES_LAG_DAY"] = df["GD"].shift(48)
+    df["RES_LAG_WEEK"] = df["GD"].shift(336)
+    df = df.iloc[336:].copy()
     
     # Split fraction for the training set
     split = 0.75
@@ -123,8 +129,10 @@ def load_data():
     model.fit(Foufeat_train, y_train)
     
     y_pred = model.predict(Foufeat_val)
+    y_pred = pd.Series(y_pred)
+    y_pred.reset_index(drop=True, inplace=True)
 
     Residuals_train = y_train - model.predict(Foufeat_train)
     Residuals_val = y_val - y_pred
 
-    return X_train, X_val, Foufeat_train, Foufeat_val, Residuals_train, Residuals_val
+    return X_train, X_val, Foufeat_train, Foufeat_val, y_pred, Residuals_train, Residuals_val

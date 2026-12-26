@@ -4,6 +4,19 @@ Repository created for the capstone project 1 of the Machine Learning ZoomCamp 2
 ## Problem description
 Accurately estimating ongoing electricity consumption is crucial for the proper functioning of large-scale power supply systems. System overloads, energy consumption peaks and signal instabilities can result in significant losses for stores and other businesses due to energy cut-offs. They can also affect equipment integrity in some households. Therefore, predicting these events enables energy providers to prepare for and address issues, ensuring the supply system continues to function properly and allowing them to fix any problems as soon as possible. Here, we use data of the British energy grid and weather for the last 10 years, and the goal is to predict the energy demand a day ahead, using today's data. We consider the energy consumption of the overall UK, and we take average values for weather data over the 20 biggest cities in the UK, weigthing with each city's population, since energy consumption is tied to population.
 
+## Repository structure
+|_ utils/
+    |_ function.py : a class to define neural networks in Pytorch.
+    |_ load_weather_data.py : a script to load and save to a csv file weather data used in the project.
+|_ data/
+    |_ demandata_uk.zip : compressed file with power grid data.
+|_ src/capstone_1_mlzoomcamp2026_uk_energy
+    |_ notebook.ipynb : jupyter notebook with the project pipeline.
+    |_ script.py : a python script to prepare data, train the final model, and save it to a binary file.
+    |_ model_energy_pred.md : the final model exported to a binary file.
+    |_ api_energy_pred.py : a FastAPI api to create a web servive with the optimized model.
+    |_ deploy_energy_pred.py : deploy the web service once it is enabled.
+
 ## Prerequisites
 - Python >= 3.13.
 - uv library: `pip install uv`
@@ -20,13 +33,6 @@ For this project, we use data available in the official National Energy System O
 cd utils
 uv run load_weather_data.py
 ```
-
-## Using the notebook
-To use the jupyter notebook inside the project (in `src/capstone_1_mlzoomcamp2026_uk_energy`), you can either run
-```
-uv run --with jupyter jupyter lab
-```
-to open this into your web browser, or choose the environment's kernel from the kernel's list if you open the notebook in VS Code.
 
 ## Dataset description
 After loading and merging the energy grid and weather datasets, you will find these variables:
@@ -48,3 +54,20 @@ After loading and merging the energy grid and weather datasets, you will find th
 | `HUMIDITY` | Population-weighted relative humidity across the 20 largest GB cities (%). |
 
 Power magnitudes in the dataset are given in units of MW. Variables ended with "_FLOW" stand for the net power flow between Great Britain and other countries.
+
+## Using the notebook and the script
+To use the jupyter notebook of the project, you can either run
+```
+uv run --with jupyter jupyter lab
+```
+to open this into your web browser, or choose the environment's kernel from the kernel's list if you open the notebook in VS Code. To run the script in the environment, use `uv run script.py`.
+
+## Creating and deploying the webservice
+To load the model as a web service, move to the folder `src\capstone_1_mlzoomcamp2026_uk_energy` and run
+```
+uv run uvicorn api_energy_pred:app --host 0.0.0.0 --port 9696
+```
+Then, in the same directory, run the script that deploys and evaluates the model with the command
+```
+uv run deploy_energy_pred.py
+```

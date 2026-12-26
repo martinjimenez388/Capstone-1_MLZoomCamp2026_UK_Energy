@@ -27,3 +27,13 @@ class Rede(nn.Module):
             x = dropout(x)
         x = self.output_layer(x)
         return x
+
+class QuantileLoss(nn.Module):
+    def __init__(self, alpha=0.80):
+        super().__init__()
+        self.alpha = alpha
+
+    def forward(self, y_pred, y_true):
+        errors = y_true - y_pred
+        loss = tc.maximum(self.alpha * errors, (self.alpha - 1.0) * errors)
+        return loss.mean()
