@@ -33,7 +33,7 @@ class QuantileLoss(nn.Module):
         super().__init__()
         self.alpha = alpha
 
-    def forward(self, y_pred, y_true):
+    def forward(self, y_true, y_pred):
         errors = y_true - y_pred
         loss = tc.maximum(self.alpha * errors, (self.alpha - 1.0) * errors)
         return loss.mean()
