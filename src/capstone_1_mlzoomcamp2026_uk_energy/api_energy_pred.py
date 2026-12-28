@@ -3,6 +3,7 @@ import onnxruntime as ort
 from typing import Dict
 from script import add_fourier_features
 import pickle
+import numpy as np
 import pandas as pd
 
 # Load the Fourier features model
@@ -55,11 +56,11 @@ def predict(sample_input: Dict):
     )[0].squeeze(-1)*means_and_stds["DAY_AHEAD"]["STD"] + means_and_stds["DAY_AHEAD"]["MEAN"]
 
     # Sum up the output of both models
-    result = float((FouFeat_pred + onnx_output).item())
+    total = float((FouFeat_pred + onnx_output).item())
 
     result = {
-        "Predicted gross demand for next day (in GW)": round(result, 3),
-        "Relative increase from today": round(result/sample_input["GD"] - 1, 4)
+        "Predicted gross demand for next day (in GW)": round(total, 3),
+        "Relative increase from today": round(total/sample_input["GD"][0] - 1, 4)
     }
 
     return result
