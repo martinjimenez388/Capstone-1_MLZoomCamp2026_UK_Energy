@@ -13,7 +13,7 @@ Accurately estimating ongoing electricity consumption is crucial for the proper 
 |_ src/capstone_1_mlzoomcamp2026_uk_energy
     |_ notebook.ipynb : jupyter notebook with the project pipeline.
     |_ script.py : a python script to prepare data, train the final model, and save it to a binary file.
-    |_ model_energy_pred.md : the final model exported to a binary file.
+    |_ GD_predictor_model.onnx : the final model exported to a binary file.
     |_ api_energy_pred.py : a FastAPI api to create a web servive with the optimized model.
     |_ deploy_energy_pred.py : deploy the web service once it is enabled.
 
@@ -53,7 +53,7 @@ After loading and merging the energy grid and weather datasets, you will find th
 | `TEMPERATURE` | Population-weighted temperature across the 20 largest GB cities (°C). |
 | `HUMIDITY` | Population-weighted relative humidity across the 20 largest GB cities (%). |
 
-Power magnitudes in the dataset are given in units of MW. Variables ended with "_FLOW" stand for the net power flow between Great Britain and other countries.
+Power magnitudes in the dataset are given in units of MW. Variables ended with `_FLOW` stand for the net power flow between Great Britain and other countries.
 
 ## Using the notebook and the script
 To use the jupyter notebook of the project, you can either run
