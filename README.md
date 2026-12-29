@@ -71,3 +71,14 @@ Then, in the same directory, run the script that deploys and evaluates the model
 ```
 uv run deploy_energy_pred.py
 ```
+
+## Building and using the Docker container
+You can serve the model as a web service by running a Docker image. To build it from the provided Dockerfile, run
+```
+docker build -t predict-energy-demand .
+```
+Then, run the image with the command
+```
+docker run -it --rm -p 9696:9696 predict-energy-demand
+```
+Remember that the script `deploy_energy_pred.py` that evaluates the model is located in the subdirectory `src/capstone_1_mlzoomcamp2026_uk_energy`.

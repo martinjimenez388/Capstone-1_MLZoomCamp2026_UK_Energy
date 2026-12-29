@@ -132,7 +132,7 @@ def load_data(export_binary=False):
     y_val.reset_index(drop=True, inplace=True)
     
     harms = 3, 3, 3
-    Foufeat, fourier_cols = add_fourier_features(df, harms)
+    Foufeat = add_fourier_features(df, harms)
     Foufeat = pd.concat([Foufeat, df['IS_WEEKEND']], axis=1)
     
     Foufeat_train = Foufeat[:idxsplit]
@@ -156,18 +156,21 @@ def load_data(export_binary=False):
 
     return X_train, X_val, Foufeat_train, Foufeat_val, y_pred, Residuals_train, Residuals_val
 
+def choose_device():
+    device = tc.device('cuda' if tc.cuda.is_available() else 'cpu')
+    print(f"Executing in device: {device}")
+    
+    if device.type == 'cpu':
+      print("How many cores are you going to use?")
+      num_threads = int(input())
+      tc.set_num_threads(num_threads)
+      tc.set_num_interop_threads(num_threads)
+      print(f"Threads set to: {tc.get_num_threads()}")
 
-device = tc.device('cuda' if tc.cuda.is_available() else 'cpu')
-print(f"Executing in device: {device}")
-
-if device.type == 'cpu':
-  num_threads = 10
-  tc.set_num_threads(num_threads)
-  tc.set_num_interop_threads(num_threads)
-  print(f"Threads set to: {tc.get_num_threads()}")
+    return device
 
 
-def run_net_opt(X_tensor_train, Res_tensor_train, q=0.8, neuronio = [64, 64], actfun=tc.nn.Tanh, lr=1.e-3, epocas=100, patience=5, batched = False, bsize=512, dropout_prob= 0.0):
+def run_net_opt(X_tensor_train, Res_tensor_train, q=0.8, neuronio = [64, 64], actfun=tc.nn.Tanh, lr=1.e-3, epocas=100, patience=5, batched = False, bsize=512, dropout_prob= 0.0, device='cpu'):
     #criterion = nn.HuberLoss(delta=1.0)
     #criterion = nn.L1Loss()
     criterion = my.QuantileLoss(alpha=q)
@@ -230,6 +233,7 @@ class TorchStandardScaler:
     return x
       
 def main():
+    device = choose_device()
     X_train, X_val, Foufeat_train, Foufeat_val, gFF_val, Residuals_train, Residuals_val = load_data(export_binary=True)
     q = 0.8 # Quantile factor for the loss function
 
@@ -276,7 +280,7 @@ def main():
     scale_input.transform(X_tensor_val)
 
     # Optimize the network
-    Net = run_net_opt(X_tensor_train, Res_tensor_train, q=q, neuronio = [64, 64], actfun=tc.nn.Tanh, lr=1.e-3, epocas=1000, patience=100)
+    Net = run_net_opt(X_tensor_train, Res_tensor_train, q=q, neuronio = [64, 64], actfun=tc.nn.Tanh, lr=1.e-3, epocas=1000, patience=100, device=device)
 
     Net.eval()
     with tc.no_grad():
@@ -313,8 +317,7 @@ def main():
     )[0].squeeze(-1)
     
     # 5. Compare the two outputs
-    print("PyTorch output:", pt_output)
-    print("ONNX output:   ", onnx_output)
+    print("Compare the model optimized here with the imported one.")
     print("Max abs diff:  ", np.max(np.abs(pt_output - onnx_output)))
     print("Exact match?   ", np.allclose(pt_output, onnx_output, atol=1e-5))
 
