@@ -1,7 +1,7 @@
 [project]
 name = "capstone-1-mlzoomcamp2026-uk-energy"
 version = "0.1.0"
-description = "Add your description here"
+description = "Deliverable for the ML ZoomCamp2026."
 readme = "README.md"
 authors = [
     { name = "Martin", email = "martin.jimenez.388@mi.unc.edu.ar" }
@@ -9,20 +9,28 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.170.0",
-    "ipykernel>=7.4.0",
-    "matplotlib>=3.11.2",
     "numpy>=2.5.5",
     "onnxruntime>=1.32.0",
-    "openmeteo-requests>=1.7.6",
-    "optuna>=5.1.0",
     "pandas==2.2.3",
-    "requests-cache>=1.4.0",
-    "retry-requests>=2.0.0",
     "scikit-learn>=1.10.0",
+    "uvicorn>=0.58.0",
+]
+
+[dependency-groups]
+dev = [
+    "datetime>=6.0",
+    "ipykernel>=7.4.0",
+    "ipywidgets>=8.1.9",
+    "matplotlib>=3.11.2",
     "seaborn>=0.13.2",
     "torch>=2.16.0",
     "tqdm>=4.70.2",
     "xgboost>=3.5.0",
+    "openmeteo-requests>=1.7.6",
+    "optuna>=5.1.0",
+    "requests>=2.34.2",
+    "requests-cache>=1.4.0",
+    "retry-requests>=2.0.0",
 ]
 
 [project.scripts]

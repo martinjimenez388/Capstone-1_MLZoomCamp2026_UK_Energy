@@ -22,4 +22,5 @@ COPY src/capstone_1_mlzoomcamp2026_uk_energy/api_energy_pred.py bin/Fourier_feat
 # Expose TCP port 9696 so it can be accessed from outside the container
 EXPOSE 9696
 
-ENTRYPOINT ["uv", "run", "--no-project", "uvicorn", "api_energy_pred:app", "--host", "0.0.0.0", "--port", "9696"]
+#ENTRYPOINT ["uv", "run", "--no-project", "uvicorn", "api_energy_pred:app", "--host", "0.0.0.0", "--port", "9696"]
+ENTRYPOINT ["uvicorn", "api_energy_pred:app", "--host", "0.0.0.0", "--port", "9696"]

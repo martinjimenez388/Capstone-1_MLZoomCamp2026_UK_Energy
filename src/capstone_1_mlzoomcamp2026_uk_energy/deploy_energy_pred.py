@@ -1,9 +1,9 @@
 import requests
 import json
-from script import load_data
-import pandas as pd
+from datetime import datetime
 
-url = 'http://localhost:9696/predict'
+#url = 'http://localhost:9696/predict'
+url = 
 
 todays_data = {'SETTLEMENT_PERIOD': 26.0,
  'YEAR': 2024.0,
@@ -22,7 +22,12 @@ response = requests.post(url, json=todays_data)
 print(f"Response status code: {response.status_code}")   # e.g. 200
 #response.raise_for_status()   # raises an error if the server returned 4xx or 5xx
 
-date_ = pd.to_datetime(f"{todays_data['YEAR']}{todays_data['DAY_OF_YEAR']:03d}", format="%Y%j")
+year = int(todays_data["YEAR"])
+doy = int(todays_data["DAY_OF_YEAR"])
+
+date_ = datetime.strptime(f"{year}{doy:03d}", "%Y%j")
+date_ = date_.strftime("%Y/%m/%d")
+
 time_ = f"{int(todays_data['SETTLEMENT_PERIOD']/2.)}:"
 time_ += "00" if int(todays_data['SETTLEMENT_PERIOD'])%2 == 1 else "30"
 print(f"Date: {date_}, time: {time_} hs")

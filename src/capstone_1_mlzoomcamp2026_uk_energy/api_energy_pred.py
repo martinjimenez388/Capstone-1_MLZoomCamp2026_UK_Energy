@@ -1,10 +1,46 @@
 from fastapi import FastAPI
 import onnxruntime as ort
 from typing import Dict
-from script import add_fourier_features
 import pickle
 import numpy as np
 import pandas as pd
+
+def add_fourier_features(df, harms):
+    df = df.copy()
+    freqs = pd.DataFrame()
+    #fourier_cols = []
+    kday, kmonth, kyear = harms# The number of harmonics for each cycle
+
+    # Daily cycle (period = 48 half-hours)
+    for k in range(1, kday+1):
+        s_col, c_col = f'DAY_SIN_{k}', f'DAY_COS_{k}'
+        freqs[s_col] = np.sin(2 * np.pi * k * df['SETTLEMENT_PERIOD'] / 48)
+        freqs[c_col] = np.cos(2 * np.pi * k * df['SETTLEMENT_PERIOD'] / 48)
+        #fourier_cols.extend([s_col, c_col])
+
+    # Weekly cycle (period = 7 days)
+    """
+    for k in range(1, kweek+1):
+        s_col, c_col = f'WEEK_SIN_{k}', f'WEEk_COS_{k}'
+        freqs[s_col] = np.sin(2 * np.pi * k * df['DAY_OF_YEAR'] / 7)
+        freqs[c_col] = np.cos(2 * np.pi * k * df['DAY_OF_YEAR'] / 7)
+        fourier_cols.extend([s_col, c_col])
+    """
+    # Monthly cycle (period = 30.4 days)
+    for k in range(1, kmonth+1):
+        s_col, c_col = f'MONTH_SIN_{k}', f'MONTH_COS_{k}'
+        freqs[s_col] = np.sin(2 * np.pi * k * df['DAY_OF_YEAR'] / 30.43)
+        freqs[c_col] = np.cos(2 * np.pi * k * df['DAY_OF_YEAR'] / 30.43)
+        #fourier_cols.extend([s_col, c_col])
+        
+    # Annual cycle (period = 365.25 days)
+    for k in range(1, kyear+1):
+        s_col, c_col = f'YEAR_SIN_{k}', f'YEAR_COS_{k}'
+        freqs[s_col] = np.sin(2 * np.pi * k * df['DAY_OF_YEAR'] / 365.25)
+        freqs[c_col] = np.cos(2 * np.pi * k * df['DAY_OF_YEAR'] / 365.25)
+        #fourier_cols.extend([s_col, c_col])
+
+    return freqs
 
 # Load the Fourier features model
 with open('../../bin/Fourier_features_model.bin', 'rb') as f_in:
