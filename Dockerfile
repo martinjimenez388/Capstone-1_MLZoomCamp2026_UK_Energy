@@ -17,7 +17,7 @@ COPY pyproject.toml uv.lock .python-version ./
 RUN uv sync --locked --no-dev --no-install-project
 
 #Include the API script and the binary and json files with the model and parameters
-COPY src/capstone_1_mlzoomcamp2026_uk_energy/api_energy_pred.py bin/Fourier_features_model.bin bin/GD_predictor_model.onnx bin/scaling_params.json ./
+COPY api_energy_pred.py bin/Fourier_features_model.bin bin/GD_predictor_model.onnx bin/scaling_params.json ./
 
 # Expose TCP port 9696 so it can be accessed from outside the container
 EXPOSE 9696

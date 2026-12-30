@@ -2,8 +2,7 @@ import requests
 import json
 from datetime import datetime
 
-#url = 'http://localhost:9696/predict'
-url = 
+url = 'http://localhost:9696/predict'
 
 todays_data = {'SETTLEMENT_PERIOD': 26.0,
  'YEAR': 2024.0,
