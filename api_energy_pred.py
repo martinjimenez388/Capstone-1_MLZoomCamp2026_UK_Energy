@@ -43,14 +43,14 @@ def add_fourier_features(df, harms):
     return freqs
 
 # Load the Fourier features model
-with open('../../bin/Fourier_features_model.bin', 'rb') as f_in:
+with open('bin/Fourier_features_model.bin', 'rb') as f_in:
     FouM = pickle.load(f_in)
     
 # Load the exported ONNX file into an InferenceSession
-session = ort.InferenceSession("../../bin/GD_predictor_model.onnx")
+session = ort.InferenceSession("bin/GD_predictor_model.onnx")
 
 # Load the scaling parameters
-means_and_stds = pd.read_json("../../bin/scaling_params.json")
+means_and_stds = pd.read_json("bin/scaling_params.json")
 
 # Get the input name automatically so you don't have to guess it
 input_name = session.get_inputs()[0].name

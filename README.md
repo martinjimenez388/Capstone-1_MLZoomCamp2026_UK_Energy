@@ -14,8 +14,9 @@ Accurately estimating ongoing electricity consumption is crucial for the proper 
     |_ notebook.ipynb : jupyter notebook with the project pipeline.
     |_ script.py : a python script to prepare data, train the final model, and save it to a binary file.
     |_ GD_predictor_model.onnx : the final model exported to a binary file.
-    |_ api_energy_pred.py : a FastAPI api to create a web servive with the optimized model.
     |_ deploy_energy_pred.py : deploy the web service once it is enabled.
+|_ api_energy_pred.py : a FastAPI api to create a web servive with the optimized model.
+|_ Dockerfile : to create the Docker image to deploy the service.
 
 ## Prerequisites
 - Python >= 3.13.
@@ -63,13 +64,13 @@ uv run --with jupyter jupyter lab
 to open this into your web browser, or choose the environment's kernel from the kernel's list if you open the notebook in VS Code. To run the script in the environment, use `uv run script.py`.
 
 ## Creating and deploying the webservice
-To load the model as a web service, move to the folder `src\capstone_1_mlzoomcamp2026_uk_energy` and run
+To load the model as a web service, run from the main directory
 ```
 uv run uvicorn api_energy_pred:app --host 0.0.0.0 --port 9696
 ```
 Then, in the same directory, run the script that deploys and evaluates the model with the command
 ```
-uv run deploy_energy_pred.py
+uv run src\capstone_1_mlzoomcamp2026_uk_energy\deploy_energy_pred.py
 ```
 
 ## Building and using the Docker container
@@ -81,4 +82,3 @@ Then, run the image with the command
 ```
 docker run -it --rm -p 9696:9696 predict-energy-demand
 ```
-Remember that the script `deploy_energy_pred.py` that evaluates the model is located in the subdirectory `src/capstone_1_mlzoomcamp2026_uk_energy`.
