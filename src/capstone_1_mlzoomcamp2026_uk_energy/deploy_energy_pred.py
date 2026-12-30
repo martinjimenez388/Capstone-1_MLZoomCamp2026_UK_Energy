@@ -2,7 +2,13 @@ import requests
 import json
 from datetime import datetime
 
-url = 'http://localhost:9696/predict'
+print("Are you deploying the model from the Render web service?(y/n)")
+
+response = input().strip().lower()
+if response == 'y':
+    url = 'https://capstone-1-mlzoomcamp2026-uk-energy.onrender.com/predict'
+else:
+    url = 'http://localhost:9696/predict'
 
 todays_data = {'SETTLEMENT_PERIOD': 26.0,
  'YEAR': 2024.0,
